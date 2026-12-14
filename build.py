@@ -241,7 +241,8 @@ def build_archive_dict():
     archive = {
         "schemaVersion": 4,
         "meta": {
-            "title": "LifeWiki · Jonathan ZHU",
+            "title": "Private Memory · Jonathan ZHU",
+            "intro": summaries_map.get("_intro", ""),
             "totalChars": total_chars,
             "chronicleCount": len(chronicle_entries),
             "topicsCount": len(topics_entries),
@@ -253,8 +254,8 @@ def build_archive_dict():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="构建 LifeWiki v4 极简归档明文 JSON（仅个人编年与专题日志）")
-    parser.add_argument("--source-dir", type=Path, help="指定本地 app/lifewiki 目录")
+    parser = argparse.ArgumentParser(description="构建 Private Memory v4 极简归档明文 JSON（仅个人编年与专题日志）")
+    parser.add_argument("--source-dir", type=Path, help="指定本地 app/private_memory 目录")
     parser.add_argument("--out", type=Path, required=False, help="输出明文 JSON（交给 encrypt-envelope.mjs 加密，切勿提交）")
     parser.add_argument("--strict", action="store_true", help="存在告警时返回非零退出码")
     args = parser.parse_args()

@@ -1,11 +1,11 @@
-import { loadArchive } from '/private/envelope.js?v=4';
+import { loadArchive } from '/private/envelope.js?v=5';
 import { clearSession, readSession } from '/private/session.js?v=1';
-import { accessPath } from '/private/routes.js?v=12';
+import { accessPath } from '/private/routes.js?v=13';
 import { verifyContentKey } from '/private/vault.js?v=4';
 import { readLocalVault, readPublishedVault } from '/private/vault-store.js?v=1';
 
 const archiveBase = new URL('../', import.meta.url);
-const returnKey = 'lifewiki:return';
+const returnKey = 'private-memory:return';
 const LIST_VIEWS = new Set(['chronicle', 'topics']);
 
 let standaloneLock = null;
@@ -181,9 +181,18 @@ function switchView(viewName, { scroll = true } = {}) {
     lastListView = viewName;
   }
 
+  const introEl = document.getElementById('memoryIntro');
+  if (introEl && DATA?.meta?.intro) {
+    introEl.classList.toggle('hidden', !LIST_VIEWS.has(viewName));
+  }
+
   const navTarget = viewName === 'entry' || viewName === 'search' ? lastListView : viewName;
   wikiSubnav?.querySelectorAll('.wiki-tab').forEach((tab) => {
-    tab.classList.toggle('active', tab.dataset.nav === navTarget);
+    const isActive = tab.dataset.nav === navTarget;
+    tab.classList.toggle('active', isActive);
+    if (isActive && window.innerWidth <= 820) {
+      tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    }
   });
 
   if (scroll) window.scrollTo(0, 0);
@@ -467,6 +476,14 @@ function mountArchive(archiveData) {
   archiveApp.classList.remove('hidden');
   lockBtn.classList.remove('hidden');
 
+  const introTextEl = document.getElementById('memoryIntroText');
+  const introEl = document.getElementById('memoryIntro');
+  if (introTextEl && introEl) {
+    const intro = (DATA.meta?.intro || '').trim();
+    introTextEl.textContent = intro;
+    introEl.classList.toggle('hidden', !intro);
+  }
+
   renderChronicle();
   renderTopics();
 
@@ -561,7 +578,7 @@ async function startStandalone() {
         safeSet(sessionStorage, returnKey, location.hash);
       }
       conceal();
-      location.replace(accessPath('lifewiki'));
+      location.replace(accessPath('private-memory'));
     };
 
     session = await readSession();
@@ -578,13 +595,13 @@ async function startStandalone() {
       history.replaceState(history.state, '', pending);
     }
 
-    const opened = await loadArchive(session.rawKey, 'lifewiki', archiveBase);
+    const opened = await loadArchive(session.rawKey, 'private-memory', archiveBase);
     if (concealed) return;
     if (opened.status !== 'ready') {
       showError(
         opened.status === 'missing-key'
-          ? '尚未配置档案加密密钥。请在私人领域「Profile」中生成并上传 lifewiki-key.json。'
-          : '加密档案尚未发布。请在 meta_obsidian 中运行 Sync LifeWiki 工作流。'
+          ? '尚未配置档案加密密钥。请在私人领域「Profile」中生成并上传 memory-key.json。'
+          : '加密档案尚未发布。请在 meta_obsidian 中运行 Sync Private Memory 工作流。'
       );
       return;
     }

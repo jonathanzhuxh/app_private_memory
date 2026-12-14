@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-standalone="lifewiki">
+<html lang="zh-CN" data-standalone="private-memory">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,39 +9,39 @@
   <meta name="theme-color" content="#0f766e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="LifeWiki">
-  <title>LifeWiki · Jonathan ZHU</title>
-  <link rel="manifest" href="manifest.webmanifest?v=9">
-  <link rel="icon" href="assets/favicon.ico?v=9" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=9">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=9">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=9">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=9">
-  <link rel="shortcut icon" href="assets/favicon.ico?v=9">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=9">
+  <meta name="apple-mobile-web-app-title" content="Private Memory">
+  <title>Private Memory · Jonathan ZHU</title>
+  <link rel="manifest" href="manifest.webmanifest?v=10">
+  <link rel="icon" href="assets/favicon.ico?v=10" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=10">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=10">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=10">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=10">
+  <link rel="shortcut icon" href="assets/favicon.ico?v=10">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png?v=10">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="./site/app.css?v=9">
+  <link rel="stylesheet" href="./site/app.css?v=10">
   <link rel="stylesheet" href="/private/project-shell.css?v=3">
-  <script type="module" src="./site/app.js?v=9"></script>
+  <script type="module" src="./site/app.js?v=10"></script>
 </head>
 <body class="private-project">
-  <section id="authGate" aria-label="LifeWiki 身份验证">
+  <section id="authGate" aria-label="Private Memory 身份验证">
     <p id="wikiLoading" class="project-shell-loading" role="status">加载中</p>
     <div class="auth-gate hidden" id="wikiError">
       <div class="auth-card">
-        <h2 class="auth-title">LifeWiki</h2>
+        <h2 class="auth-title">Private Memory</h2>
         <p class="auth-desc" role="alert"></p>
-        <a href="/private/login/?next=lifewiki">前往私人登录</a>
+        <a href="/private/login/?next=private-memory">前往私人登录</a>
       </div>
     </div>
     <noscript>
       <div class="auth-gate">
         <div class="auth-card">
-          <h2 class="auth-title">LifeWiki</h2>
-          <p class="auth-desc">请启用 JavaScript 查看 LifeWiki。</p>
-          <a href="/private/login/?next=lifewiki">前往私人登录</a>
+          <h2 class="auth-title">Private Memory</h2>
+          <p class="auth-desc">请启用 JavaScript 查看 Private Memory。</p>
+          <a href="/private/login/?next=private-memory">前往私人登录</a>
         </div>
       </div>
     </noscript>
@@ -56,14 +56,14 @@
             <path d="M9 21v-7h6v7"/>
           </svg>
         </a>
-        <span class="project-shell-title">Life<b>Wiki</b></span>
+        <span class="project-shell-title">Private <b>Memory</b></span>
       </div>
-      <nav class="project-shell-tools" aria-label="LifeWiki 工具">
+      <nav class="project-shell-tools" aria-label="Private Memory 工具">
         <button type="button" id="lockBtn" class="project-shell-action hidden">锁定</button>
       </nav>
     </header>
 
-    <nav class="wiki-subnav" id="wikiSubnav" aria-label="LifeWiki 栏目">
+    <nav class="wiki-subnav" id="wikiSubnav" aria-label="Private Memory 栏目">
       <div class="wiki-subnav-inner">
         <div class="wiki-tabs">
           <a class="wiki-tab active" data-nav="chronicle" href="#chronicle">个人编年</a>
@@ -87,11 +87,15 @@
     </nav>
 
     <main class="main-container">
+      <section class="memory-intro hidden" id="memoryIntro" aria-label="总导言">
+        <p class="memory-intro-text" id="memoryIntroText"></p>
+      </section>
+
       <section class="view-section" id="view-chronicle" aria-label="个人编年">
         <header class="section-head">
           <div>
             <h1 class="section-title">个人编年</h1>
-            <p class="section-subtitle">按时间顺序记录的人生阶段与经历。</p>
+            <p class="section-subtitle">按时间脉络记录成长、转折与生活现场。</p>
           </div>
           <span class="stats-chip" id="chronicleStats"></span>
         </header>
