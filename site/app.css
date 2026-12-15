@@ -671,3 +671,14 @@ mark {
 @media print {
   .project-shell-bar, .wiki-subnav, .entry-breadcrumb, .reader-footer { display: none !important; }
 }
+
+/* Phase C: Tablet & Multi-Device Polish */
+.reader-content h2 { scroll-margin-top: 136px; }
+@media (max-width: 540px) {
+  .wiki-subnav-inner { flex-wrap: wrap; row-gap: 8px; }
+  .wiki-tabs { width: 100%; }
+  .nav-search-box { width: 100%; max-width: none; height: 44px; }
+}
+@media (pointer: coarse) {
+  .toc-chip, .ghost-btn, .nav-article-btn, .nav-search-box { min-height: 44px; }
+}
