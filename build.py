@@ -178,7 +178,6 @@ def parse_markdown_entry(md_path: Path, section: str, idx: int, summaries_map=No
         "years": years,
         "summary": summary,
         "charCount": char_count,
-        "paragraphs": paragraphs,
         "blocks": blocks,
         "_stem": md_path.stem,
     }

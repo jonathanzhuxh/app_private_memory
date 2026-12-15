@@ -114,6 +114,23 @@ function normalizeArchiveData(raw) {
   };
 }
 
+function extractPlainParagraphs(entry) {
+  if (Array.isArray(entry.paragraphs) && entry.paragraphs.length) {
+    return entry.paragraphs.map(stripWikilinks);
+  }
+  const out = [];
+  for (const b of entry.blocks || []) {
+    if (b.type === 'p' || b.type === 'quote') {
+      if (b.text) out.push(stripWikilinks(b.text));
+    } else if (b.type === 'ul' && Array.isArray(b.items)) {
+      for (const it of b.items) {
+        if (it) out.push(stripWikilinks(it));
+      }
+    }
+  }
+  return out;
+}
+
 function buildIndex() {
   entryById = new Map();
   targetByTitle = new Map();
@@ -124,6 +141,10 @@ function buildIndex() {
     if (e.years) {
       targetByTitle.set(`${e.order} ${e.title} ${e.years}`, e.id);
     }
+    const plainParas = extractPlainParagraphs(e);
+    e._plainParas = plainParas;
+    e._lowerParas = plainParas.map((p) => p.toLowerCase());
+    e._metaHay = `${e.title} ${e.years || ''} ${e.summary || ''}`.toLowerCase();
   }
 }
 
@@ -395,9 +416,13 @@ function runSearch(query) {
   const matches = [];
 
   for (const item of DATA.entries) {
-    const plainParas = (item.paragraphs || []).map(stripWikilinks);
-    const hitParas = plainParas.filter((p) => p.toLowerCase().includes(lowerQ));
-    const metaHay = `${item.title} ${item.years || ''} ${item.summary || ''}`.toLowerCase();
+    const plainParas = item._plainParas || [];
+    const lowerParas = item._lowerParas || [];
+    const hitParas = [];
+    for (let i = 0; i < lowerParas.length; i += 1) {
+      if (lowerParas[i].includes(lowerQ)) hitParas.push(plainParas[i]);
+    }
+    const metaHay = item._metaHay || '';
 
     if (metaHay.includes(lowerQ) || hitParas.length > 0) {
       const src = hitParas[0] || item.summary || plainParas[0] || '';
@@ -496,7 +521,16 @@ function mountArchive(archiveData) {
 }
 
 function bindAppEvents() {
-  searchInput?.addEventListener('input', (e) => runSearch(e.target.value));
+  let searchTimer = null;
+  searchInput?.addEventListener('input', (e) => {
+    if (e.isComposing) return;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(e.target.value), 150);
+  });
+  searchInput?.addEventListener('compositionend', (e) => {
+    clearTimeout(searchTimer);
+    runSearch(e.target.value);
+  });
   clearSearchBtn?.addEventListener('click', () => {
     searchInput.value = '';
     switchView(lastListView);
