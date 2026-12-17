@@ -11,12 +11,12 @@ Jonathan Zhu 的极简私人纪事与专题日志 PWA 应用，挂载于 `/priva
 ## 数据源与构建
 
 - 源文件位于 `backup_obsidian/2-Writing/2.3 Private Memory/`，推送后经 Actions 自动单向同步至 `meta_obsidian/app/private_memory/`（`未完稿/` 不纳入构建与发布）。
-- 由 `build.py` 解析为明文 JSON（Schema v4），再经 `meta_obsidian` 的 `encrypt-envelope.mjs`（gzip-9 + 公钥信封加密）发布为 `memory-data.enc.json`。
+- 由 `scripts/build.py` 解析为明文 JSON（Schema v4），再经 `meta_obsidian` 的 `encrypt-envelope.mjs`（gzip-9 + 公钥信封加密）发布为 `memory-data.enc.json`。
 
 ## 本地校验
 
 ```bash
-python3 build.py --source-dir "/Users/Jonathan/Library/Mobile Documents/iCloud~md~obsidian/Documents/Project/app/private_memory" --strict
+python3 scripts/build.py --source-dir "/Users/Jonathan/Library/Mobile Documents/iCloud~md~obsidian/Documents/Project/app/private_memory" --strict
 node --check site/app.js
 node --check sw.js
 ```

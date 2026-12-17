@@ -11,8 +11,8 @@ LifeWiki 极简个人维基归档构建脚本 (零第三方依赖 · Schema v4)
 加密由 meta_obsidian 的 `.github/scripts/encrypt-envelope.mjs` 使用公钥信封加密完成。
 
 用法：
-  python3 build.py --source-dir "<app/lifewiki 目录>" --out /tmp/archive.json
-  python3 build.py --source-dir "<app/lifewiki 目录>" --strict
+  python3 scripts/build.py --source-dir "<app/private_memory 目录>" --out /tmp/archive.json
+  python3 scripts/build.py --source-dir "<app/private_memory 目录>" --strict
 """
 
 import argparse
